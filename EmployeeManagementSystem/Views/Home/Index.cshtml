@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+
+            <div class="alert alert-light border d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h5 class="mb-0">
+                        Welcome,
+                        <span class="fw-bold text-primary">
+                            @(User.Identity.IsAuthenticated ? User.Identity.Name : "Guest")
+                        </span>
+                    </h5>
+
+                    <small class="text-muted">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <span>Hope you have a productive day</span>
+                        }
+                        else
+                        {
+                            <span>Please login to access full features</span>
+                        }
+                    </small>
+                </div>
+
+                <i class="bi bi-person-circle fs-2 text-secondary"></i>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+
+
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @TempData["success"]
+            </div>
+        }
+
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Employees</h6>
+                        <h3 class="fw-bold">@ViewData["TotalEmployees"]</h3>
+                    </div>
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Departments</h6>
+                        <h3 class="fw-bold">@ViewData["TotalDepartments"]</h3>
+                    </div>
+                    <i class="bi bi-building fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+
+    <div class="row">
+
+      <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Active Employees</h6>
+                        <h3 class="fw-bold">@ViewData["ActiveEmployees"]</h3>
+                    </div>
+                    <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Inactive Employees</h6>
+                        <h3 class="fw-bold">@ViewData["InactiveEmployees"]</h3>
+                    </div>
+                    <i class="bi bi-x-circle-fill fs-1 text-danger"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

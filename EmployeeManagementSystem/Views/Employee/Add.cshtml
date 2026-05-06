@@ -1,0 +1,105 @@
+﻿
+@model EmployeeViewModel
+
+@{
+    ViewData["Title"] = "Add Employee";
+}
+<div class="container p-4">
+
+    <div class="row p-4">
+      <div class="col-md-12">
+    <h2>Add Employee</h2>
+        </div>
+    </div>
+    <div class="row p-4">
+        <div class="col-md-6">
+
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+            <form asp-controller="Employee" asp-action="Add" method="post">
+
+                <div class="mb-3">
+                <label class="form-label">First Name: </label>
+                <input class="form-control" asp-for="FirstName" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+
+                <label class="form-label">Last Name: </label>
+                <input class="form-control" asp-for="LastName"/>
+                <span class="text-danger" asp-validation-for="LastName"></span>
+                </div>
+
+                <div class="mb-3">
+
+                <label class="form-label">Email: </label>
+                <input class="form-control" asp-for="Email"/>
+                <span class="text-danger" asp-validation-for="Email"></span>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone: </label>
+                    <input class="form-control" asp-for="Phone"/>
+                    <span class="text-danger" asp-validation-for="Phone"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date Of Birth: </label>
+                    <input type="date" class="form-control" asp-for="DateOfBirth"/>
+                    <span class="text-danger" asp-validation-for="DateOfBirth"></span>
+                </div>
+
+                <div class="mb-3">
+                <label class="form-label">Gender: </label>
+
+                <div class="d-flex">
+
+                    <div class="form-check px-4">
+
+                <input asp-for="Gender" type="radio" name="gender" value="Male" />
+                        <label class="form-label">Male</label>
+                    </div>
+
+                    <div class="form-check px-4">
+
+                <input asp-for="Gender" type="radio" name="gender" value="Female" />
+                        <label class="form-label">Female</label>
+                    </div>
+
+                </div>
+                <span class="text-danger" asp-validation-for="Gender"></span>
+                </div>
+
+                <div class="mb-3">
+
+                <label class="form-label">Address: </label>
+                <textarea class="form-control" rows="3" asp-for="Address"></textarea>
+                </div>
+
+                <span class="text-danger" asp-validation-for="Address"></span>
+
+                <div class="mb-3">
+                    <label class="form-label">Select Department: </label>
+                    <select class="form-control" asp-for="DepartmentId" asp-items="ViewBag.Departments"></select>
+              
+                    <span class="text-danger" asp-validation-for="DepartmentId"></span>
+                </div>
+
+                <div class="mb-3">
+                    <input asp-for="IsActive" class="form-check-input" type="checkbox" id="isActive" checked />
+                    <label class="form-check-label fw-bold">Mark as Active</label>
+                
+                </div>
+
+                <button class="btn btn-dark">Add Employee</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
+

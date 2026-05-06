@@ -1,0 +1,44 @@
+﻿@model LoginViewModel
+<div class="container p-5 w-50">
+    <div class="card p-4">
+
+        <h2>Login</h2>
+
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger" role="alert">
+                @TempData["error"]
+            </div>
+        }
+
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @TempData["success"]
+            </div>
+        }
+
+<form method="post">
+
+    <div class="mb-3">
+    <label class="form-label">Email: </label>
+    <input class="form-control" asp-for="Email" />
+    <span class="text-danger" asp-validation-for="Email"></span>
+    </div>
+
+    <div class="mb-3">
+    <label class="form-label">Password: </label>
+    <input class="form-control" asp-for="Password" />
+    <span class="text-danger" asp-validation-for="Password"></span>
+    </div>
+
+    <button class="btn btn-dark" type="submit">Login</button>
+
+</form>
+    </div>
+</div>
+
+@section Scripts{
+
+    <partial name="_ValidationScriptsPartial" />
+}
